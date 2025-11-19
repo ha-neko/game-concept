@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parenting Simulator - Game Design Document</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ecf0f1;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .cover {
+            height: 297mm;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cover h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .cover .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .cover .tagline {
+            font-size: 1.1em;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            max-width: 600px;
+        }
+        
+        .inspiration {
+            margin-top: 60px;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+        
+        .page {
+            padding: 60px;
+            min-height: 297mm;
+        }
+        
+        .section-title {
+            font-size: 2.2em;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e74c3c;
+        }
+        
+        .subsection-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .thesis-box {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .thesis-box h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .concept-box {
+            background: #ecf0f1;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+        
+        .key-points {
+            margin: 20px 0;
+        }
+        
+        .key-points li {
+            margin: 12px 0;
+            padding-left: 10px;
+        }
+        
+        .ending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .ending-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #95a5a6;
+        }
+        
+        .ending-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .ending-card.true {
+            border-left-color: #e74c3c;
+            background: #fff5f5;
+        }
+        
+        .quote-box {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        p {
+            margin: 15px 0;
+        }
+        
+        ul {
+            margin-left: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cover Page -->
+        <div class="cover page-break">
+            <div class="cover-content">
+                <h1>PARENTING SIMULATOR</h1>
+                <div class="subtitle">A Study of Responsibility, Burden, and Human Fragility</div>
+                <div class="tagline">
+                    A psychological narrative experience exploring the weight of existence and the impossibility of perfect parenting
+                </div>
+                <div class="inspiration">
+                    Inspired by: Needy Streamer Overload • Papers Please • Doki Doki Literature Club
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Philosophy -->
+        <div class="page page-break">
+            <h2 class="section-title">Core Philosophy</h2>
+            
+            <div class="thesis-box">
+                <h3>THESIS 1: Existence Is a Burden</h3>
+                <p>Every individual is born into a world that demands responsibility, adaptation, and sacrifice. This game aims to show that bringing a new existence into the world means inheriting all of its weight — emotional, social, political, and personal.</p>
+            </div>
+            
+            <div class="thesis-box">
+                <h3>THESIS 2: Parenting Has No Perfect Outcome</h3>
+                <p>No matter how hard parents try, every child grows up carrying invisible scars. This game challenges the illusion of a "perfect childhood" and shows how even well-meaning decisions can shape a broken adult.</p>
+            </div>
+
+            <div class="concept-box">
+                <h3 class="subsection-title">What This Game Explores</h3>
+                <ul class="key-points">
+                    <li>The emotional burden of existence</li>
+                    <li>The weight parents place on children</li>
+                    <li>How small decisions accumulate into lifelong consequences</li>
+                    <li>The illusion of "good parenting"</li>
+                </ul>
+                <p style="margin-top: 20px;"><strong>Central Truth:</strong> No matter the route, the child always grows up broken — but in different ways.</p>
+            </div>
+        </div>
+
+        <!-- Game Overview -->
+        <div class="page page-break">
+            <h2 class="section-title">Game Overview</h2>
+            
+            <p>A fast-paced, story-driven parenting simulator covering the child's life from birth to age 17 in approximately 4 hours of gameplay per ending. Every choice subtly accumulates and shapes the final outcome.</p>
+            
+            <p><strong>No happy endings. Only reflections of reality.</strong></p>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="number">17</span>
+                    <span>Years Simulated</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">4</span>
+                    <span>Hours Per Playthrough</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">15</span>
+                    <span>Total Endings</span>
+                </div>
+                <div class="stat-box">
+                    <span class="number">100%</span>
+                    <span>Choice-Based Outcomes</span>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Core Inspirations</h3>
+            <div class="concept-box">
+                <p><strong>Needy Streamer Overload</strong> — Psychological spiral & decision pressure</p>
+                <p><strong>Papers Please</strong> — Constant external events shaping life</p>
+                <p><strong>Doki Doki Literature Club</strong> — Meta-narrative tone & emotional impact</p>
+                <p style="margin-top: 15px; font-style: italic;">The game combines all three philosophies while remaining fully original.</p>
+            </div>
+        </div>
+
+        <!-- Gameplay Structure -->
+        <div class="page page-break">
+            <h2 class="section-title">Gameplay Structure</h2>
+            
+            <h3 class="subsection-title">Timeline & Event Cycles</h3>
+            <p>The game covers 17 years in a condensed but immersive timeline. Events occur in cycles:</p>
+            
+            <ul class="key-points">
+                <li><strong>Political events</strong> — External world forces affecting the family</li>
+                <li><strong>Educational events</strong> — School, learning, social development</li>
+                <li><strong>Family events</strong> — Internal household dynamics</li>
+                <li><strong>Personal growth events</strong> — The child's individual development</li>
+            </ul>
+
+            <h3 class="subsection-title">Balance Management</h3>
+            <p>Players must constantly balance four critical aspects:</p>
+            
+            <div class="concept-box">
+                <ul class="key-points">
+                    <li>The child's emotional state</li>
+                    <li>Household stability</li>
+                    <li>Social environment</li>
+                    <li>Their own sanity</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Life Stages</h3>
+            
+            <p><strong>Infancy:</strong> Foundational sensory experiences establish base temperament</p>
+            
+            <p><strong>Childhood:</strong> Development of curiosity, emotional vocabulary, and social comfort</p>
+            
+            <p><strong>Adolescence:</strong> Conflicts, trauma response, identity breakdown, and worldview formation</p>
+            
+            <p><strong>Age 17:</strong> Final "first adulthood" outcome revealed</p>
+        </div>
+
+        <!-- Choice System -->
+        <div class="page page-break">
+            <h2 class="section-title">Choice System</h2>
+            
+            <p>Choices appear harmless at first: feeding style, speech tone, bedtime behavior, baby reactions.</p>
+            
+            <p>Later, they echo in adolescence as the child develops:</p>
+            
+            <div class="concept-box">
+                <ul class="key-points">
+                    <li>Tone of voice</li>
+                    <li>Emotional triggers</li>
+                    <li>Trust level</li>
+                    <li>Coping mechanisms</li>
+                    <li>Behavioral defaults</li>
+                </ul>
+            </div>
+
+            <p style="font-weight: 600; font-size: 1.2em; margin-top: 30px;">Every micro-decision matters.</p>
+
+            <h3 class="subsection-title">The Naming System</h3>
+            
+            <div class="warning-box">
+                <p><strong>Critical Feature:</strong> Even the name affects the entire game.</p>
+                <p style="margin-top: 15px;">Absurd names trigger cascading consequences:</p>
+                <ul style="margin-top: 10px;">
+                    <li>School bullying</li>
+                    <li>Teacher complaints</li>
+                    <li>Government intervention</li>
+                    <li>Social ridicule</li>
+                    <li>Rapid psychological decline</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic;">The game tests whether the player treats the child as a "character" or a "real person."</p>
+            </div>
+        </div>
+
+        <!-- Endings -->
+        <div class="page page-break">
+            <h2 class="section-title">Ending System</h2>
+            
+            <h3 class="subsection-title">Philosophy</h3>
+            <p>There are 15 endings total: 1 True Ending and 14 Broken Outcomes.</p>
+            
+            <p>Each ending expresses one form of human collapse: emotional, social, psychological, or behavioral.</p>
+            
+            <p><strong>No randomness.</strong> All endings are 100% based on accumulated choices.</p>
+
+            <h3 class="subsection-title">Complete Ending List</h3>
+            
+            <div class="ending-grid">
+                <div class="ending-card">
+                    <h4>1. Implode</h4>
+                    <p>Turns inward, collapses psychologically</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>2. Explode</h4>
+                    <p>Breaks outward, manic, potentially violent</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>3. Runaway</h4>
+                    <p>Cuts ties and disappears</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>4. Narcissist</h4>
+                    <p>Spoiled into delusion, self-centered, cruel</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>5. Hollow Functioning</h4>
+                    <p>"Normal" but emotionless, deeply suppressed</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>6. Dependent Shell</h4>
+                    <p>Cannot stand alone, clings to anyone</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>7. Obedient Ghost</h4>
+                    <p>Follows rules to survive, loses individuality</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>8. Rebel Burnout</h4>
+                    <p>Fights everything until collapse</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>9. Achiever Collapse</h4>
+                    <p>Perfect student until they break</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>10. Parasocial Clinger</h4>
+                    <p>Replaces real relationships with fantasy</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>11. Addictive Spiral</h4>
+                    <p>Substances/escapism to survive</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>12. Idealist Shattered</h4>
+                    <p>Dreams crushed, loses meaning</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>13. Cold Rationalist</h4>
+                    <p>Emotionless, calculating, detached</p>
+                </div>
+                
+                <div class="ending-card">
+                    <h4>14. Social Masker</h4>
+                    <p>Looks normal but dying inside</p>
+                </div>
+                
+                <div class="ending-card true">
+                    <h4>15. True Ending</h4>
+                    <p>Functioning adult, but secretly broken, like everyone</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Narrative Framework -->
+        <div class="page page-break">
+            <h2 class="section-title">Narrative Framework</h2>
+            
+            <h3 class="subsection-title">Opening Sequence</h3>
+            
+            <div class="quote-box">
+                "Congratulations. Do you see that? It's your child. How wonderful, right? So pure and innocent. Their cries like a choir of heaven, their skin smoother than silk. Can you believe it? You have brought an existence into this world."
+            </div>
+            
+            <p style="text-align: center; font-size: 1.2em; margin-top: 30px;">Followed by:</p>
+            
+            <div class="quote-box">
+                "What would you like to name your child?"
+            </div>
+
+            <h3 class="subsection-title">Design Intent</h3>
+            
+            <p>This game is not designed to comfort. It is designed to confront.</p>
+            
+            <p>A reflection of:</p>
+            <ul class="key-points">
+                <li>Broken families</li>
+                <li>Surviving alone</li>
+                <li>The weight of existence</li>
+                <li>The truth behind every "normal" person</li>
+            </ul>
+
+            <div class="concept-box" style="margin-top: 40px;">
+                <p style="font-size: 1.2em; font-weight: 600; text-align: center;">
+                    You do not raise a perfect child.<br>
+                    You raise a human being — and that is terrifying.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p style="font-size: 1.2em; margin-bottom: 10px;">PARENTING SIMULATOR</p>
+            <p>Game Design Concept Document</p>
+        </div>
+    </div>
+
+    <script>
+        // Print functionality
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
